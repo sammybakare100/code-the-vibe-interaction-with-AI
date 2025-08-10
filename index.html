@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Product Gallery with Theme Toggle</title>
+    <style>
+      :root {
+        --bg-light: #f9f9f9;
+        --bg-dark: #121212;
+        --card-bg-light: #fff;
+        --card-bg-dark: #1e1e1e;
+        --text-light: #000;
+        --text-dark: #f0f0f0;
+        --primary-color: #007bff;
+      }
+      body {
+        margin: 0;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background-color: var(--bg-light);
+        color: var(--text-light);
+        transition: background-color 0.5s, color 0.5s;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 2rem;
+      }
+      body.dark {
+        background-color: var(--bg-dark);
+        color: var(--text-dark);
+      }
+      .theme-toggle {
+        margin-bottom: 2rem;
+      }
+      button {
+        background-color: var(--primary-color);
+        border: none;
+        color: white;
+        padding: 0.5rem 1.5rem;
+        border-radius: 5px;
+        cursor: pointer;
+        font-size: 1rem;
+        transition: background-color 0.3s;
+      }
+      button:hover {
+        background-color: #0056b3;
+      }
+      .gallery {
+        display: flex;
+        gap: 1.5rem;
+        flex-wrap: wrap;
+        justify-content: center;
+        max-width: 900px;
+        width: 100%;
+      }
+      .card {
+        background-color: var(--card-bg-light);
+        border-radius: 10px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        width: 280px;
+        padding: 1rem;
+        opacity: 0;
+        transform: translateY(20px);
+        animation: fadeInUp 0.7s forwards;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        cursor: pointer;
+      }
+      body.dark .card {
+        background-color: var(--card-bg-dark);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.6);
+      }
+      .card:hover {
+        transform: translateY(-10px) scale(1.05);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+      }
+      .card img {
+        width: 100%;
+        border-radius: 10px;
+        margin-bottom: 1rem;
+        object-fit: cover;
+        height: 160px;
+      }
+      .card h3 {
+        margin: 0 0 0.5rem;
+      }
+      .card p {
+        margin: 0;
+        font-size: 0.95rem;
+        color: inherit;
+      }
+
+      @keyframes fadeInUp {
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="theme-toggle">
+      <button id="toggleBtn">Switch to Dark Mode</button>
+    </div>
+
+    <section class="gallery">
+      <div class="card" style="animation-delay: 0.1s">
+        <img
+          src="https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?auto=format&fit=crop&w=600&q=80"
+          alt="Bag 1"
+        />
+        <h3>Elegant Leather Bag</h3>
+        <p>High-quality leather bag perfect for all occasions.</p>
+      </div>
+      <div class="card" style="animation-delay: 0.3s">
+        <img
+          src="https://images.unsplash.com/photo-1512499617640-c2f999023390?auto=format&fit=crop&w=600&q=80"
+          alt="Shoe 1"
+        />
+        <h3>Stylish Running Shoes</h3>
+        <p>Comfortable and durable shoes for your daily run.</p>
+      </div>
+      <div class="card" style="animation-delay: 0.5s">
+        <img
+          src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=600&q=80"
+          alt="Bag 2"
+        />
+        <h3>Classic Tote Bag</h3>
+        <p>Spacious and elegant tote for everyday use.</p>
+      </div>
+    </section>
+
+    <script>
+      const toggleBtn = document.getElementById("toggleBtn");
+      const body = document.body;
+
+      toggleBtn.addEventListener("click", () => {
+        body.classList.toggle("dark");
+        if (body.classList.contains("dark")) {
+          toggleBtn.textContent = "Switch to Light Mode";
+        } else {
+          toggleBtn.textContent = "Switch to Dark Mode";
+        }
+      });
+    </script>
+  </body>
+</html>
